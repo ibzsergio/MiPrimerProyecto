@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cliente.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Cliente</h1>
+        <form action="/guardar" method="POST">
+            <div class="form-group">
+                <label for="id">ID:</label>
+                <input type="text" id="id" name="id" value="{{ registro.ID if registro else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" value="{{ registro.NOMBRE if registro else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="telefono">Teléfono:</label>
+                <input type="text" id="telefono" name="telefono" value="{{ registro.TELEFONO if registro else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="direccion">Dirección:</label>
+                <input type="text" id="direccion" name="direccion" value="{{ registro.DIRECCION if registro else '' }}">
+            </div>
+            <div class="buttons">
+                <button type="submit" class="btn btn-guardar">GUARDAR</button>
+                <button type="submit" class="btn btn-consultar" formaction="/consultar" formnovalidate>CONSULTAR</button>
+                <button type="submit" class="btn btn-actualizar" formaction="/actualizar">ACTUALIZAR</button>
+                <button type="submit" class="btn btn-eliminar" formaction="/eliminar" formnovalidate>ELIMINAR</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
